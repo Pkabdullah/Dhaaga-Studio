@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-surface-hover: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+
+  --color-navy: #0f172a;
+  --color-indigo-deep: #1e3a8a;
+  --color-slate-body: #475569;
+  --color-slate-muted: #64748b;
+
+  --color-royal: #2563eb;
+  --color-royal-deep: #1d4ed8;
+  --color-royal-soft: #eff6ff;
+  --color-royal-border: #bfdbfe;
+  --color-cyan-accent: #06b6d4;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #06b6d4 100%);
+}
+
+@utility bg-hero-mesh {
+  background-color: #1d4ed8;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 12% 86%, rgba(30, 58, 138, 0.85) 0%, transparent 55%),
+    linear-gradient(135deg, #1d4ed8 0%, #2563eb 48%, #0284c7 100%);
+}
+
+@utility shadow-blue-glow {
+  box-shadow: 0 12px 30px -10px rgba(37, 99, 235, 0.42);
+}
+
+@utility shadow-blue-glow-sm {
+  box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.35);
+}
+
+@utility shadow-card-hover {
+  box-shadow: 0 16px 36px -18px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(37, 99, 235, 0.14);
+}
+
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
