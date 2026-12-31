@@ -17,7 +17,7 @@ import {
 import AdminShell from "../../components/AdminShell";
 import GarmentDetailDrawer from "../../components/GarmentDetailDrawer";
 import { AnimatedCounter, FadeSlide, SNAPPY_SPRING } from "../../components/MotionPrimitives";
-import api from "../../lib/api";
+import api, { resolveImageUrl } from "../../lib/api";
 import { useRealtimeSync } from "../../lib/useRealtimeSync";
 import {
   ALL_SIZES,
@@ -499,7 +499,8 @@ function ProductsWorkspace() {
         const { data } = await api.post("/upload", fd, {
           headers: { "Content-Type": "multipart/form-data" },
         });
-        const url = data?.url || data?.imageUrl || data?.filePath || "";
+        const rawUrl = data?.url || data?.imageUrl || data?.filePath || "";
+        const url = resolveImageUrl(rawUrl);
         if (url) uploadedUrls.push(url);
       }
       if (uploadedUrls.length > 0) {
@@ -962,7 +963,7 @@ function ProductsWorkspace() {
                             <div className="relative shrink-0">
                               {product.images?.[0] ? (
                                 <img
-                                  src={product.images[0]}
+                                  src={resolveImageUrl(product.images[0])}
                                   alt={name}
                                   className="h-11 w-11 rounded-xl border border-slate-200 object-cover"
                                 />
@@ -1222,7 +1223,7 @@ function ProductsWorkspace() {
                             idx === 0 ? "border-royal ring-2 ring-blue-500/20" : "border-slate-200"
                           }`}
                         >
-                          <img src={imgUrl} alt="" className="h-full w-full object-cover" />
+                          <img src={resolveImageUrl(imgUrl)} alt="" className="h-full w-full object-cover" />
                           {idx === 0 && (
                             <span className="absolute top-1.5 left-1.5 rounded-md bg-brand-gradient px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
                               Cover

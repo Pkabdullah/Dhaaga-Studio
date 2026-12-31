@@ -11,7 +11,7 @@ import {
   YAxis,
 } from "recharts";
 import { Check, Minus, Package, Plus, RefreshCw, X } from "lucide-react";
-import api from "../lib/api";
+import api, { resolveImageUrl } from "../lib/api";
 import {
   ALL_SIZES,
   ProductRecord,
@@ -249,7 +249,7 @@ export default function GarmentDetailDrawer({
                   <div className="aspect-square overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
                     {product.images?.[selectedImg] ? (
                       <img
-                        src={product.images[selectedImg]}
+                        src={resolveImageUrl(product.images[selectedImg])}
                         alt={getProductName(product)}
                         className="h-full w-full object-cover"
                       />
@@ -270,7 +270,7 @@ export default function GarmentDetailDrawer({
                             selectedImg === i ? "border-royal ring-1 ring-royal" : "border-slate-200"
                           }`}
                         >
-                          <img src={img} alt="" className="h-full w-full object-cover" />
+                          <img src={resolveImageUrl(img)} alt="" className="h-full w-full object-cover" />
                         </button>
                       ))}
                     </div>

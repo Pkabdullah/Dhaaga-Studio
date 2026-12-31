@@ -37,7 +37,7 @@ router.post("/", protectAdmin, upload.single("image"), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ message: "No image file provided." });
   }
-  const baseOrigin = process.env.API_ORIGIN || `http://localhost:${process.env.PORT || 5000}`;
+  const baseOrigin = process.env.API_ORIGIN || `${req.protocol}://${req.get("host")}`;
   const url = `${baseOrigin}/uploads/${req.file.filename}`;
   res.status(201).json({ url, filename: req.file.filename });
 });

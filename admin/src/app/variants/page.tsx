@@ -5,7 +5,7 @@ import { AlertTriangle, CheckCircle2, Search, XCircle } from "lucide-react";
 import AdminShell from "../../components/AdminShell";
 import GarmentDetailDrawer from "../../components/GarmentDetailDrawer";
 import { AnimatedCounter, FadeSlide } from "../../components/MotionPrimitives";
-import api from "../../lib/api";
+import api, { resolveImageUrl } from "../../lib/api";
 import { useRealtimeSync } from "../../lib/useRealtimeSync";
 import {
   ALL_SIZES,
@@ -216,7 +216,7 @@ export default function VariantsPage() {
                             <div className="flex items-center gap-3">
                               {p.images?.[0] ? (
                                 <img
-                                  src={p.images[0]}
+                                  src={resolveImageUrl(p.images[0])}
                                   alt={getProductName(p)}
                                   className="h-9 w-9 rounded-lg border border-slate-200 object-cover shrink-0"
                                 />

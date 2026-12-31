@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://dhaaga-studio-production.up.railway.app/api/v1";
 
 export type SyncEventType = "products_updated" | "collections_updated" | "orders_updated";
 

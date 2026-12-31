@@ -34,7 +34,7 @@ import {
   FadeSlide,
   SNAPPY_SPRING,
 } from "../components/MotionPrimitives";
-import api from "../lib/api";
+import api, { resolveImageUrl } from "../lib/api";
 import { useRealtimeSync } from "../lib/useRealtimeSync";
 import {
   ALL_SIZES,
@@ -797,7 +797,7 @@ export default function DashboardOverviewPage() {
                             <div className="flex items-center gap-3">
                               {product.images?.[0] ? (
                                 <img
-                                  src={product.images[0]}
+                                  src={resolveImageUrl(product.images[0])}
                                   alt={name}
                                   className="h-11 w-11 rounded-xl border border-slate-200 object-cover shrink-0 transition group-hover:scale-105"
                                 />

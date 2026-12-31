@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import AdminShell from "../../components/AdminShell";
 import { FadeSlide, SNAPPY_SPRING } from "../../components/MotionPrimitives";
-import api from "../../lib/api";
+import api, { resolveImageUrl } from "../../lib/api";
 import { useRealtimeSync } from "../../lib/useRealtimeSync";
 
 interface CollectionItem {
@@ -162,7 +162,8 @@ function CollectionsWorkspace() {
       const { data } = await api.post("/upload", fd, {
         headers: { "Content-Type": "multipart/form-data" },
       });
-      const url = data?.url || data?.imageUrl || data?.filePath || "";
+      const rawUrl = data?.url || data?.imageUrl || data?.filePath || "";
+      const url = resolveImageUrl(rawUrl);
       if (url) setColForm((prev) => ({ ...prev, imageUrl: url }));
     } catch (err: unknown) {
       const msg =
@@ -300,7 +301,7 @@ function CollectionsWorkspace() {
                     <div className="relative h-44 bg-slate-100">
                       {cover ? (
                         <img
-                          src={cover}
+                          src={resolveImageUrl(cover)}
                           alt={item.name}
                           className="h-full w-full object-cover"
                         />
